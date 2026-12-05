@@ -43,4 +43,5 @@ Si sale algo que no debería estar en la web (una foto personal o la cara de un 
 
 - El número de WhatsApp: +56 9 3085 1709, sacado de la web vieja. Prueba a mandarte un mensaje desde el cotizador.
 - La zona del cuerpo de cada obra de la galería. Se dedujo mirando las fotos; la más dudosa es la de Broly (n.º 19).
+- Las obras 27 a 39 se sacaron de su Instagram el 5 de diciembre de 2026. Confirmar que le parecen bien y la zona de cada una; la más dudosa es la n.º 33 (Fullmetal Alchemist, «brazo completo»).
 - Si quiere publicar la dirección exacta, el horario o el abono. Ahora la web dice «te lo paso por WhatsApp».
