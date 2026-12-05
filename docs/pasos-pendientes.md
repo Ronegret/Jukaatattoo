@@ -2,7 +2,9 @@
 
 La web ya está publicada en Vercel. Faltan tres cosas que solo pueden hacer Rodrigo o Jukaa.
 
-## 1. Rodrigo: apuntar el dominio a la web nueva (5 minutos)
+## 1. ~~Rodrigo: apuntar el dominio a la web nueva~~ Hecho
+
+Hecho: `jukaatattoo` es ahora un CNAME a `cname.vercel-dns.com` y la web nueva responde con HTTPS.
 
 `jukaatattoo.rodd.es` todavía apunta a la web vieja de Hostinger. Para cambiarlo:
 
