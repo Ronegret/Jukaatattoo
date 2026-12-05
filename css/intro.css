@@ -1,5 +1,5 @@
-/* Jukaa Tattoo · intro de 5 s estilo tatuador. Solo se ve con html.con-intro (lo pone js/intro.js:
-   una vez por sesión, nunca con "reducir movimiento" ni sin JS).
+/* Jukaa Tattoo · intro de 5 s estilo tatuador. Solo se ve con html.con-intro (lo pone js/intro.js en cada
+   entrada; sin JS no sale). Con "reducir movimiento": el logo ya entintado, quieto, y un fundido a los 2,2 s.
    Guion: 0–2,1 s la aguja traza el contorno · 1,6–3 s pasa entintando de color · 2,8–3,6 s rótulo y ¡BZZZZ!
    · 4,3–5 s la página se levanta en diagonal y aparece la web. */
 .intro{display:none}
@@ -53,3 +53,16 @@ html.con-intro .hero,html.con-intro .hero *{animation-play-state:paused}
 /* La página se levanta con el borde inferior en diagonal, como al pasar una hoja de manga */
 @keyframes intro-sale{to{clip-path:polygon(0 0,100% 0,100% 0,0 -30%)}}
 @keyframes intro-salta{to{clip-path:polygon(0 0,100% 0,100% 0,0 -30%)}}
+
+/* Reducir movimiento: nada se desplaza; el rótulo aparece ya terminado y la capa se funde */
+@media (prefers-reduced-motion:reduce){
+  .con-intro .intro{animation:intro-salsuave .4s ease 2.2s both}
+  .intro--fuera{animation:intro-salsuave .2s ease both!important}
+  .con-intro .intro *{animation:none!important}
+  .intro__trama{opacity:1}
+  .intro__linea text{stroke-dashoffset:0}
+  .intro__color{clip-path:none}
+  .intro__carro{display:none}
+  .intro__ono{transform:rotate(-8deg)}
+}
+@keyframes intro-salsuave{to{opacity:0;visibility:hidden}}
