@@ -7,7 +7,18 @@ const $ = id => document.getElementById(id);
 /* ---------- Galería: filtros + aviso aparte para lectores de pantalla ---------- */
 const botones = document.querySelectorAll(".filtros button");
 const obras = document.querySelectorAll(".galeria > li");
+// En el móvil, la galería empieza con 8 obras (CSS) para que el cotizador no quede al final de todo
+const galeria = document.querySelector(".galeria"), verTodas = $("ver-todas");
+const abrirGaleria = () => galeria.classList.remove("galeria--corta");
+if (galeria && verTodas) {
+  galeria.classList.add("galeria--corta");
+  verTodas.addEventListener("click", () => {
+    abrirGaleria();
+    galeria.querySelector("li:nth-child(9) .obra__marco")?.focus({ preventScroll: true });
+  });
+}
 botones.forEach(b => b.addEventListener("click", () => {
+  abrirGaleria();
   botones.forEach(x => x.setAttribute("aria-pressed", x === b));
   let n = 0;
   obras.forEach(o => {

@@ -48,4 +48,4 @@ Si sale algo que no debería estar en la web (una foto personal o la cara de un 
 - La sección «Quién es Jukaa» (diciembre de 2026) sale de sus publicaciones de Instagram. Conviene que Jukaa confirme:
   - la segunda categoría de su doble primer lugar en Maipú Terror 2024;
   - el nombre de la expo de abril de 2025 y de la de Coronel (diciembre de 2025) donde fue jurado;
-  - que está de acuerdo con nombrar a su hijo Benja (@benjatatuajes) y con las fotos de img/jukaa/.
+  - que está de acuerdo con nombrar a su hijo Benja (@benjatatuajes) y con las fotos de img/jukaa/ (la foto con Benja no se usó).
