@@ -14,7 +14,8 @@
 *{box-sizing:border-box}
 /* Nada puede ensanchar la página en el móvil (sellos que crecen al entrar, viñetas giradas): clip no crea scroll y no rompe la cabecera pegada */
 html,body{overflow-x:clip}
-@supports not (overflow:clip){body{overflow-x:hidden}}
+/* iOS 15 o anterior no conoce clip: se recorta cada sección (en móvil ninguna tiene nada pegado dentro) */
+@supports not (overflow:clip){body{overflow-x:hidden}@media (max-width:1060px){.seccion,.hero,.cinta{overflow-x:hidden}}}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-weight:500;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
