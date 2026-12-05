@@ -10,6 +10,9 @@
     [".galeria > li", 6],   // como mucho 6 pasos de retraso: la fila 3 no espera a la 1
     [".pasos > .paso", 4],
     [".proceso__media > figure", 3],
+    [".jk__fotos > figure", 3],
+    [".cifras > li", 4],
+    [".palmares > li", 6],
     [".ig > li", 6],
     [".form > *", 5]
   ];
@@ -23,7 +26,7 @@
   }
 
   /* 2. Cabeceras de capítulo: onomatopeya decorativa + destapado del título */
-  const SFX = { obras: "¡ZAS!", proceso: "BZZ!", instagram: "¡CLIC!", cotizar: "¡YA!" };
+  const SFX = { obras: "¡ZAS!", jukaa: "¡TOMA!", proceso: "BZZ!", instagram: "¡CLIC!", cotizar: "¡YA!" };
   document.querySelectorAll(".seccion__cab").forEach(cab => {
     const id = cab.closest("section")?.id;
     if (SFX[id]) {
