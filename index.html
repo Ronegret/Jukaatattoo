@@ -85,7 +85,24 @@
       <svg class="globo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
       Cotizar
     </a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-movil">
+      <span class="menu-btn__barras" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-btn__txt">Menú</span>
+    </button>
   </div>
+  <nav class="menu-movil" id="menu-movil" aria-label="Menú" hidden>
+    <ol>
+      <li><a href="#obras"><b>01</b>Obras</a></li>
+      <li><a href="#proceso"><b>02</b>Cómo trabajo</a></li>
+      <li><a href="#instagram"><b>03</b>Instagram</a></li>
+      <li><a href="#cotizar"><b>04</b>Cotizar</a></li>
+    </ol>
+    <div class="menu-movil__pie">
+      <a class="btn btn--rojo" href="#cotizar">Cotiza tu personaje</a>
+      <p><a href="https://www.instagram.com/jukaatattoo/" rel="noopener">@jukaatattoo</a> · Maipú, Santiago</p>
+    </div>
+    <span class="menu-movil__ono" aria-hidden="true">¡ZAS!</span>
+  </nav>
 </header>
 
 <div class="lomo" aria-hidden="true">
@@ -387,27 +404,36 @@
 <footer class="pie">
   <div class="envoltura">
     <div class="pie__marca">
-      <span class="ono" aria-hidden="true">JUKAA</span>
-      <p>Especialista en anime y cartoon a todo color.<br>Colores for life.</p>
+      <span class="pie__logo" aria-hidden="true">JUKAA</span>
+      <p>Tatuajes de anime y cartoon a todo color en Maipú, Santiago. Línea negra gruesa, color saturado. Colores for life.</p>
+      <a class="btn btn--rojo" href="#cotizar">Cotiza tu personaje</a>
+    </div>
+    <nav class="pie__col" aria-label="Pie de página">
+      <h2>El tomo</h2>
+      <ul>
+        <li><a href="#obras">Obras</a></li>
+        <li><a href="#proceso">Cómo trabajo</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+        <li><a href="#cotizar">Cotizar</a></li>
+      </ul>
+    </nav>
+    <div class="pie__col">
+      <h2>Dónde y cuándo</h2>
+      <p>Maipú, Santiago de Chile.</p>
+      <p>Solo con hora reservada. La dirección te la paso por WhatsApp.</p>
     </div>
     <div class="pie__col">
-      <h3>Dónde</h3>
-      <p>Maipú, Santiago de Chile</p>
-      <p>La dirección te la paso por WhatsApp.</p>
-    </div>
-    <div class="pie__col">
-      <h3>Cuándo</h3>
-      <p>Solo con hora reservada.</p>
-    </div>
-    <div class="pie__col">
-      <h3>Escríbeme</h3>
-      <p><a href="https://www.instagram.com/jukaatattoo/" rel="noopener">Instagram @jukaatattoo</a></p>
-      <!-- confirmar con Jukaa -->
-      <p><a href="https://wa.me/56930851709" rel="noopener">WhatsApp +56 9 3085 1709</a></p>
+      <h2>Escríbeme</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/jukaatattoo/" rel="noopener">Instagram @jukaatattoo</a></li>
+        <!-- confirmar con Jukaa -->
+        <li><a href="https://wa.me/56930851709" rel="noopener">WhatsApp +56 9 3085 1709</a></li>
+      </ul>
     </div>
     <div class="fin">
-      <p>Los personajes pertenecen a sus autores; aquí se muestran como trabajo realizado.</p>
       <p>Fin del tomo 01. Continuará en tu piel… · © 2026 Jukaa Tattoo</p>
+      <p>Los personajes pertenecen a sus autores; aquí se muestran como trabajo realizado.</p>
+      <p class="fin__firma">Hecho por <a href="https://rodrigonegrete.es" rel="noopener">rodrigonegrete.es</a></p>
     </div>
   </div>
 </footer>

@@ -68,6 +68,14 @@
     .pagina .ono{animation-name:sello,flota;animation-duration:.45s,1s;animation-timing-function:cubic-bezier(.2,1.6,.4,1),linear;animation-delay:.35s,0s;animation-fill-mode:both,both;animation-timeline:auto,scroll(root);animation-range:normal,0 90vh}
   }
 
+  /* Menú del móvil: baja como una viñeta y los capítulos entran escalonados */
+  .menu-movil:not([hidden]){animation:menu-baja .32s var(--ease-out) both}
+  .menu-movil:not([hidden]) li{animation:menu-entra .35s var(--ease-out) both}
+  .menu-movil li:nth-child(2){animation-delay:40ms}
+  .menu-movil li:nth-child(3){animation-delay:80ms}
+  .menu-movil li:nth-child(4){animation-delay:120ms}
+  .menu-movil:not([hidden]) .menu-movil__ono{animation:sello-sfx .45s var(--ease-out) .2s both}
+
   /* ---------- 6. Toques al pasar el ratón (solo con ratón de verdad) ---------- */
   @media (hover:hover) and (pointer:fine){
     .indice a{transition:background-color .2s ease}
@@ -94,6 +102,8 @@
 .oscuro::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;opacity:0;transform:scale(1.25);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);
   background:repeating-conic-gradient(from 0deg at 70% 30%,var(--papel) 0deg .7deg,transparent .7deg 5deg)}
 
+@keyframes menu-baja{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes menu-entra{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes cinta{to{transform:translateX(-50%)}}
 @keyframes sello-num{from{opacity:0;transform:scale(1.7) rotate(-10deg)}to{opacity:1;transform:none}}
 @keyframes sello-sfx{from{opacity:0;transform:rotate(-8deg) scale(1.8)}to{opacity:1;transform:rotate(-8deg) scale(1)}}

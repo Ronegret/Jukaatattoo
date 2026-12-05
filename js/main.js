@@ -141,3 +141,21 @@ async function instagram() {
   }));
 }
 if (igLista) instagram();
+
+/* ---------- Menú del móvil: botón + panel; Escape, enlace o tocar el botón lo cierran ---------- */
+const menuBtn = document.querySelector(".menu-btn"), menuMovil = $("menu-movil");
+if (menuBtn && menuMovil) {
+  const cab = document.querySelector(".cabecera");
+  const abrir = si => {
+    if (si) document.documentElement.style.setProperty("--alto-cab", cab.getBoundingClientRect().bottom + "px");
+    menuMovil.hidden = !si;
+    menuBtn.setAttribute("aria-expanded", si);
+    menuBtn.querySelector(".menu-btn__txt").textContent = si ? "Cerrar" : "Menú";
+    document.documentElement.classList.toggle("menu-abierto", si);
+    if (si) menuMovil.querySelector("a").focus();
+  };
+  menuBtn.addEventListener("click", () => abrir(menuMovil.hidden));
+  menuMovil.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !menuMovil.hidden) { abrir(false); menuBtn.focus(); } });
+  matchMedia("(min-width:1061px)").addEventListener("change", e => { if (e.matches) abrir(false); });
+}
