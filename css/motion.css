@@ -38,6 +38,7 @@
   .mo .galeria > [data-rev].visto{transform:none}
 
   /* Pasos: entran de lados alternos y el número cae como un sello */
+  .mo .pasos{overflow-x:clip;overflow-clip-margin:8px} /* los pasos que aún no entran no ensanchan la página en móvil */
   .mo .pasos > [data-rev]:nth-child(odd){transform:translateX(-32px)}
   .mo .pasos > [data-rev]:nth-child(even){transform:translateX(32px)}
   .mo .pasos > [data-rev].visto{transform:none}

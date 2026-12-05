@@ -1,0 +1,55 @@
+/* Jukaa Tattoo · intro de 5 s estilo tatuador. Solo se ve con html.con-intro (lo pone js/intro.js:
+   una vez por sesión, nunca con "reducir movimiento" ni sin JS).
+   Guion: 0–2,1 s la aguja traza el contorno · 1,6–3 s pasa entintando de color · 2,8–3,6 s rótulo y ¡BZZZZ!
+   · 4,3–5 s la página se levanta en diagonal y aparece la web. */
+.intro{display:none}
+html.con-intro{overflow:hidden}
+html.con-intro .hero,html.con-intro .hero *{animation-play-state:paused}
+
+.con-intro .intro{
+  display:grid;place-items:center;position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;
+  background:var(--tinta);color:var(--papel);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  animation:intro-sale .7s var(--ease-in-out) 4.3s both;
+}
+.intro--fuera{animation:intro-salta .45s var(--ease-in-out) both!important}
+
+/* Trama de manga de fondo */
+.intro__trama{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,var(--papel) 1.1px,transparent 1.5px) 0 0/9px 9px;
+  -webkit-mask:radial-gradient(ellipse at center,transparent 30%,#000 85%);mask:radial-gradient(ellipse at center,transparent 30%,#000 85%);
+  animation:intro-aparece .6s ease-out both}
+
+.intro__centro{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(10px,2vh,18px);width:min(88vw,720px)}
+.intro__tomo{font:800 13px/1 var(--f-texto);letter-spacing:.3em;text-transform:uppercase;color:var(--gris-osc);animation:intro-aparece .5s ease-out .2s both}
+
+/* Logo: contorno (se dibuja) + color (se entinta detrás de la aguja) */
+.intro__marca{position:relative;width:100%}
+.intro__marca svg{display:block;width:100%;height:auto}
+.intro__marca text{font-family:var(--f-ono);font-size:130px}
+.intro__linea text{fill:none;stroke:var(--papel);stroke-width:2.5;stroke-dasharray:1000;stroke-dashoffset:1000;animation:intro-traza 1.8s var(--ease-in-out) .3s both}
+.intro__color{position:absolute;inset:0;clip-path:inset(0 100% 0 0);animation:intro-entinta 1.4s cubic-bezier(.65,0,.35,1) 1.6s both}
+.intro__color text{fill:var(--rojo);stroke:var(--papel);stroke-width:5;paint-order:stroke}
+
+/* Carro que cruza el logo a la misma velocidad que el color; la aguja vibra dentro */
+.intro__carro{position:absolute;inset:0;pointer-events:none;transform:translateX(0);animation:intro-cruza 1.4s cubic-bezier(.65,0,.35,1) 1.6s both}
+.intro__aguja{position:absolute;left:-2px;top:-14%;width:4px;height:128%;background:linear-gradient(var(--gris-osc),var(--papel));animation:intro-zumba 60ms steps(2) infinite}
+.intro__aguja::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 3px var(--tinta),0 0 18px var(--rojo)}
+
+.intro__sub{margin:0;font:800 clamp(15px,2.2vw,22px)/1 var(--f-texto);letter-spacing:.24em;text-transform:uppercase;animation:intro-entra .45s var(--ease-out) 2.8s both}
+.intro__ono{position:absolute;right:-2%;top:-18%;font:400 clamp(26px,5vw,52px)/1 var(--f-ono);color:var(--papel);-webkit-text-stroke:2px var(--tinta);paint-order:stroke;text-shadow:4px 4px 0 var(--rojo);animation:intro-sello .45s cubic-bezier(.2,1.6,.4,1) 3s both}
+.intro__lema{font:400 clamp(14px,1.8vw,18px)/1 var(--f-ono);color:var(--rojo);letter-spacing:.06em;animation:intro-aparece .4s ease-out 3.3s both}
+
+.intro__saltar{position:absolute;right:var(--gut);bottom:var(--gut);min-height:44px;padding:10px 16px;border:2px solid var(--papel);background:none;color:var(--papel);font:800 14px/1 var(--f-texto);letter-spacing:.06em;cursor:pointer;animation:intro-aparece .3s ease-out .6s both}
+.intro__saltar:focus-visible{outline-color:var(--papel)}
+@media (hover:hover) and (pointer:fine){.intro__saltar:hover{background:var(--papel);color:var(--tinta)}}
+
+@keyframes intro-aparece{from{opacity:0}to{opacity:1}}
+@keyframes intro-traza{to{stroke-dashoffset:0}}
+@keyframes intro-entinta{to{clip-path:inset(0 0 0 0)}}
+@keyframes intro-cruza{0%{transform:translateX(0);opacity:1}92%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes intro-zumba{0%{translate:0 0}50%{translate:1px -2px}}
+@keyframes intro-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes intro-sello{from{opacity:0;transform:rotate(-8deg) scale(1.8)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+/* La página se levanta con el borde inferior en diagonal, como al pasar una hoja de manga */
+@keyframes intro-sale{to{clip-path:polygon(0 0,100% 0,100% 0,0 -30%)}}
+@keyframes intro-salta{to{clip-path:polygon(0 0,100% 0,100% 0,0 -30%)}}

@@ -20,9 +20,12 @@
 <meta property="og:image:alt" content="Portada de Jukaa Tattoo: tatuajes de Goku, Wolverine y Majin Buu a color en una página de manga">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/img/obra/02-800.webp" imagesrcset="/img/obra/02-480.webp 480w, /img/obra/02-800.webp 800w" imagesizes="(max-width:1060px) 55vw, 440px" fetchpriority="high">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/intro.css">
+<script src="/js/intro.js"></script>
 <!-- Teléfono sacado de la web vieja: confirmar con Jukaa. Sin dirección exacta hasta que la confirme. -->
 <script type="application/ld+json">
 {
@@ -47,6 +50,21 @@
 <script src="/js/motion.js" defer></script>
 </head>
 <body>
+<div class="intro">
+  <div class="intro__trama" aria-hidden="true"></div>
+  <div class="intro__centro" aria-hidden="true">
+    <span class="intro__tomo">Tomo 01 · Full color</span>
+    <div class="intro__marca">
+      <svg class="intro__linea" viewBox="0 0 620 150"><text x="310" y="125" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs">JUKAA</text></svg>
+      <svg class="intro__color" viewBox="0 0 620 150"><text x="310" y="125" text-anchor="middle" textLength="590" lengthAdjust="spacingAndGlyphs">JUKAA</text></svg>
+      <div class="intro__carro"><span class="intro__aguja"></span></div>
+      <span class="intro__ono">BZZZZ!</span>
+    </div>
+    <p class="intro__sub">Tattoo · Maipú</p>
+    <span class="intro__lema">Colores for life</span>
+  </div>
+  <button class="intro__saltar" type="button">Saltar intro</button>
+</div>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cabecera">
