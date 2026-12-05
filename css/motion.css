@@ -1,0 +1,109 @@
+/* Jukaa Tattoo · movimiento. Todo lo que se mueve vive aquí; js/motion.js solo pone clases y variables.
+   Regla: si no hay JS (sin .mo en <html>) nada se oculta. Con "reducir movimiento" solo quedan fundidos cortos. */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --t-rev:.6s;          /* entradas al hacer scroll: página de marketing, se permite algo más largo */
+  --paso:60ms;          /* escalonado entre hermanos */
+}
+
+/* ---------- 1. Barra de lectura: una línea de tinta roja bajo la cabecera ---------- */
+.progreso{position:fixed;left:0;right:0;top:0;height:4px;z-index:30;background:var(--rojo);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+@supports (animation-timeline:scroll()){
+  .progreso{transform:none;animation:llenar linear both;animation-timeline:scroll(root)}
+}
+@keyframes llenar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- 2. Cabecera: al dejar el hero, gana la sombra de viñeta ---------- */
+.cabecera{transition:box-shadow .2s var(--ease-out)}
+.cabecera.pegada{box-shadow:0 5px 0 var(--tinta)}
+
+/* ---------- 3. Cinta de manga entre el índice y las obras ---------- */
+.cinta{overflow:hidden;background:var(--tinta);color:var(--papel);border-bottom:var(--borde)}
+.cinta__pista{display:flex;width:max-content;gap:0}
+.cinta__pista span{font:400 clamp(18px,2.4vw,26px)/1 var(--f-ono);letter-spacing:.04em;padding:14px 28px;white-space:nowrap}
+.cinta__pista span:nth-child(even){color:var(--rojo)}
+
+@media (prefers-reduced-motion:no-preference){
+  .cinta__pista{animation:cinta 28s linear infinite}
+  .cinta:hover .cinta__pista{animation-play-state:paused}
+
+  /* ---------- 4. Entradas al hacer scroll ---------- */
+  .mo [data-rev]{opacity:0;transform:translateY(28px);transition:opacity var(--t-rev) var(--ease-out),transform var(--t-rev) var(--ease-out);transition-delay:calc(var(--i,0) * var(--paso))}
+  .mo [data-rev].visto{opacity:1;transform:none}
+
+  /* Viñetas de la galería: caen como paneles, cada una con su inclinación */
+  .mo .galeria > [data-rev]{transform:translateY(36px) rotate(-2.5deg) scale(.96)}
+  .mo .galeria > [data-rev]:nth-child(even){transform:translateY(36px) rotate(2.5deg) scale(.96)}
+  .mo .galeria > [data-rev].visto{transform:none}
+
+  /* Pasos: entran de lados alternos y el número cae como un sello */
+  .mo .pasos > [data-rev]:nth-child(odd){transform:translateX(-32px)}
+  .mo .pasos > [data-rev]:nth-child(even){transform:translateX(32px)}
+  .mo .pasos > [data-rev].visto{transform:none}
+  .mo .paso.visto b{animation:sello-num .5s var(--ease-out) calc(var(--i,0) * var(--paso) + .15s) both}
+
+  /* Títulos de sección: se destapan de izquierda a derecha, como tinta sobre el papel */
+  .mo .seccion__cab h2{clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--ease-in-out) .1s}
+  .mo .seccion__cab.visto h2{clip-path:inset(0 0 0 0)}
+  .mo .seccion__cab .cap{opacity:0;transform:translateX(-16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+  .mo .seccion__cab.visto .cap{opacity:1;transform:none}
+  /* Trazo rojo bajo el título */
+  .mo .seccion__cab h2::after{content:"";display:block;height:5px;width:min(160px,40%);margin-top:12px;background:var(--rojo);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease-out) .7s}
+  .mo .seccion__cab.visto h2::after{transform:scaleX(1)}
+
+  /* Onomatopeya de cada capítulo: un sello que cae al entrar */
+  .mo .seccion__cab.visto .sfx{animation:sello-sfx .5s var(--ease-out) .55s both}
+
+  /* Líneas de velocidad detrás de "Cómo trabajo" */
+  .mo .oscuro.visto::before{opacity:.13;transform:scale(1)}
+
+  /* ---------- 5. Hero: las tres viñetas se separan al bajar (parallax) ---------- */
+  @supports (animation-timeline:scroll()){
+    .vineta{animation:linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+    .vineta--a{animation-name:sube-a}
+    .vineta--b{animation-name:sube-b}
+    .vineta--c{animation-name:sube-c}
+    .pagina .ono{animation-name:sello,flota;animation-duration:.45s,1s;animation-timing-function:cubic-bezier(.2,1.6,.4,1),linear;animation-delay:.35s,0s;animation-fill-mode:both,both;animation-timeline:auto,scroll(root);animation-range:normal,0 90vh}
+  }
+
+  /* ---------- 6. Toques al pasar el ratón (solo con ratón de verdad) ---------- */
+  @media (hover:hover) and (pointer:fine){
+    .indice a{transition:background-color .2s ease}
+    .indice a:hover{background-color:#fff}
+    .indice b{transition:transform .2s var(--ease-out)}
+    .indice a:hover b{transform:translateX(6px) rotate(-6deg)}
+    .ig a{display:block;overflow:hidden;transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+    .ig a:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:var(--sombra)}
+    .ig a:hover img{transform:scale(1.05)}
+    .paso{transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+    .paso:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--rojo)}
+  }
+}
+
+/* Onomatopeya: oculta hasta que entra (con movimiento) o fija (sin él) */
+.sfx{position:absolute;right:0;top:-6px;font:400 clamp(26px,3.4vw,40px)/1 var(--f-ono);color:var(--rojo);-webkit-text-stroke:2px var(--tinta);paint-order:stroke;transform:rotate(-8deg);pointer-events:none;user-select:none}
+.oscuro .sfx{-webkit-text-stroke-color:var(--papel)}
+.seccion__cab{position:relative}
+.mo .sfx{opacity:0}
+.mo .visto .sfx{opacity:1}
+
+/* Líneas de velocidad: dibujadas con un gradiente, sin imagen */
+.oscuro{position:relative;isolation:isolate;overflow:hidden}
+.oscuro::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;opacity:0;transform:scale(1.25);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);
+  background:repeating-conic-gradient(from 0deg at 70% 30%,var(--papel) 0deg .7deg,transparent .7deg 5deg)}
+
+@keyframes cinta{to{transform:translateX(-50%)}}
+@keyframes sello-num{from{opacity:0;transform:scale(1.7) rotate(-10deg)}to{opacity:1;transform:none}}
+@keyframes sello-sfx{from{opacity:0;transform:rotate(-8deg) scale(1.8)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes sube-a{to{transform:translateY(-70px)}}
+@keyframes sube-b{to{transform:translateY(-20px)}}
+@keyframes sube-c{to{transform:translateY(-120px)}}
+@keyframes flota{to{translate:0 -160px}}
+
+/* Reducir movimiento: sin desplazamientos; las entradas son un fundido corto */
+@media (prefers-reduced-motion:reduce){
+  .mo [data-rev]{opacity:0;transition:opacity .2s ease}
+  .mo [data-rev].visto{opacity:1}
+  .progreso{display:none}
+}
