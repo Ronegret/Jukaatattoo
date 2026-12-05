@@ -239,7 +239,7 @@ legend small,.etq small{font-weight:500;color:var(--grafito);font-size:15px}
 .menu-movil ol a b{font:400 15px/1 var(--f-ono);color:var(--rojo)}
 .menu-movil ol a:active{color:var(--rojo)}
 .menu-movil__pie{position:relative;display:grid;gap:14px;margin-top:32px}
-.menu-movil__pie .btn{justify-content:center;margin-left:0;min-height:52px;font-size:17px}
+.cabecera .menu-movil__pie .btn{justify-content:center;margin-left:0;min-height:52px;font-size:17px}
 .menu-movil__pie p{margin:0;color:var(--gris-osc);font-size:15px}
 .menu-movil__pie a:not(.btn){color:var(--papel);display:inline-flex;min-height:44px;align-items:center}
 .menu-movil__ono{position:absolute;right:var(--gut);top:20px;font:400 34px/1 var(--f-ono);color:var(--papel);-webkit-text-stroke:2px var(--tinta);paint-order:stroke;text-shadow:4px 4px 0 var(--rojo);transform:rotate(-8deg);pointer-events:none}
