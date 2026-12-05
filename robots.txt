@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jukaatattoo.rodd.es/sitemap.xml
